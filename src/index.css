@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+:root {
+  --u: calc(100vw / 1440);
+  --ink: #141821;
+  --dark: #0F141E;
+  --mid: #433A2D;
+  --brass: #B8893A;
+  --brass-hi: #D2A65A;
+  --bone: #F1EEE8;
+  --paper: #F7F4ED;
+  --body-text: #2B2F38;
+  --card-caption: #30343d;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --u: calc(100vw / 1000);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --u: calc(100vw / 420);
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--dark);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: 'Archivo', sans-serif;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  text-transform: uppercase;
+}
+
+.font-archivo {
+  font-family: 'Archivo', sans-serif;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+}
+
+.font-serif-italic {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.font-body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+}
+
+.font-mono-dm {
+  font-family: 'DM Mono', monospace;
+}
+
+/* Shared button styles */
+.hs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Archivo', sans-serif;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  font-weight: 700;
+  font-size: calc(13 * var(--u));
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: calc(16 * var(--u)) calc(26 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.hs-btn:hover {
+  transform: translateY(-2px);
+}
+
+.hs-btn:focus-visible {
+  outline: 2px solid var(--brass-hi);
+  outline-offset: 2px;
+}
+
+.hs-btn-brass {
+  background-color: var(--brass);
+  color: var(--ink);
+}
+
+.hs-btn-brass:hover {
+  background-color: var(--brass-hi);
+}
+
+.hs-btn-ghost {
+  border-color: rgba(241, 238, 232, 0.55);
+  background-color: rgba(15, 20, 30, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--bone);
+}
+
+.hs-btn-ghost:hover {
+  border-color: var(--bone);
+  background-color: rgba(241, 238, 232, 0.1);
+}
+
+.hs-btn-ink {
+  background-color: var(--ink);
+  color: var(--bone);
+}
+
+.hs-btn-ink:hover {
+  background-color: var(--mid);
+}
+
+/* On-load reveal animation */
+@keyframes hs-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(16 * var(--u)));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hs-load-reveal {
+  opacity: 0;
+  animation-name: hs-rise-in;
+  animation-duration: 1.05s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+/* Scroll cue chevron nudge */
+@keyframes hs-chevron-nudge {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(5px);
+  }
+}
+
+.hs-chevron-nudge {
+  animation: hs-chevron-nudge 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-chevron-nudge {
+    animation: none !important;
+  }
+  .hs-load-reveal {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Sheet text reveal */
+.hs-reveal {
+  opacity: 0;
+  transform: translateY(calc(28 * var(--u)));
+  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.hs-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Burger menu wipe overlay */
+.hs-menu-overlay {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.hs-menu-overlay.is-open {
+  clip-path: inset(0 0 0% 0);
+  pointer-events: auto;
+}
+
+.hs-menu-link {
+  opacity: 0;
+  transform: translateY(40%);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s ease;
+}
+
+.hs-menu-overlay.is-open .hs-menu-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Zig-zag torn receipt bottom mask */
+.hs-receipt-paper {
+  --tooth: calc(12 * var(--u));
+  --tooth-h: calc(6 * var(--u));
+  background-color: var(--paper);
+  -webkit-mask-image:
+    linear-gradient(#000, #000),
+    conic-gradient(from -45deg at bottom, #0000 0 90deg, #000 0);
+  -webkit-mask-position: top left, bottom left;
+  -webkit-mask-size: 100% calc(100% - var(--tooth-h)), var(--tooth) var(--tooth-h);
+  -webkit-mask-repeat: no-repeat, repeat-x;
+  mask-image:
+    linear-gradient(#000, #000),
+    conic-gradient(from -45deg at bottom, #0000 0 90deg, #000 0);
+  mask-position: top left, bottom left;
+  mask-size: 100% calc(100% - var(--tooth-h)), var(--tooth) var(--tooth-h);
+  mask-repeat: no-repeat, repeat-x;
+}
+
+@media (max-width: 767px) {
+  .hs-btn {
+    padding: calc(16 * var(--u)) calc(20 * var(--u));
+  }
+}
